@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathCraft ไทย — สื่อการสอนคณิตศาสตร์เชิงโต้ตอบ ป.1–ม.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand-compact">
+        <span class="brand-logo">∑</span>
+        <span>MathCraft ป.1–ม.6</span>
+      </div>
+      <button class="icon-btn" id="mobileThemeBtn" aria-label="สลับโหมดสี">☀️</button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" id="homeNavBtn" role="button" tabindex="0">
+          <div class="brand-icon">∑</div>
+          <div>
+            <div class="brand-title">MathCraft</div>
+            <div class="brand-subtitle">สื่อการสอนคณิต ป.1–ม.6</div>
+          </div>
+        </div>
+        <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" aria-label="ปิดเมนู">✕</button>
+      </div>
+
+      <div class="sidebar-quick-nav">
+        <button class="studio-nav-btn" id="openStudioNavBtn">
+          <span>🧮</span>
+          <div>
+            <div class="studio-nav-title">หน้าแสดงวิธีทำ & เพิ่มโจทย์</div>
+            <div class="studio-nav-sub">สร้างโจทย์เอง + เฉลยทีละขั้น</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="level-filter level-filter-4" role="tablist" aria-label="กรองระดับชั้น">
+        <button class="filter-pill active" data-level="all">ทั้งหมด</button>
+        <button class="filter-pill" data-level="primary">ประถม</button>
+        <button class="filter-pill" data-level="junior">ม.ต้น</button>
+        <button class="filter-pill" data-level="senior">ม.ปลาย</button>
+      </div>
+
+      <nav class="topic-nav" id="topicNav" aria-label="บทเรียนคณิตศาสตร์"></nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>ความก้าวหน้าแบบทดสอบ</span>
+            <strong id="overallProgressText">0/9 บท</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="action-btn" id="formulaModalBtn" title="รวมสูตรคณิตศาสตร์ ป.1–ม.6">
+            📐 รวมสูตรลัด
+          </button>
+          <button class="action-btn" id="presentationModeBtn" title="ขยายตัวอักษรสำหรับสอนหน้าชั้น">
+            📽️ สอนหน้าชั้น
+          </button>
+          <button class="action-btn" id="themeToggleBtn" title="สลับโหมดสว่าง / มืด">
+            🌙 โหมดมืด
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="mainContent">
+      <!-- Home / Overview View -->
+      <section id="homeView" class="view active">
+        <div class="hero-banner">
+          <div class="hero-badge">หลักสูตรประถม & มัธยมศึกษา ป.1 – ม.6 • เรียนรู้ผ่านภาพและกราฟโต้ตอบ</div>
+          <h1>เปลี่ยนคณิตศาสตร์ทุกระดับชั้น<br>ให้เห็นภาพ ทดลอง และสร้างโจทย์เองได้</h1>
+          <p>
+            สื่อการสอนคณิตศาสตร์ครบตั้งแต่ <b>ประถม (ป.1–ป.6)</b> จนถึง <b>มัธยม (ม.1–ม.6)</b>
+            พร้อมห้องทดลองภาพโต้ตอบ หน้าแสดงวิธีทำทีละขั้น และระบบเพิ่มโจทย์ของครู/นักเรียนเอง
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" id="startFirstLessonBtn">เริ่มเรียนบทแรกทันที →</button>
+            <button class="btn-secondary" id="openStudioHeroBtn">🧮 หน้าแสดงวิธีทำ & เพิ่มโจทย์เอง</button>
+            <button class="btn-secondary" id="openFormulasHeroBtn">📐 คลังสูตร ป.1–ม.6</button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-value" id="totalTopicsStat">9</div>
+            <div class="stat-label">บทเรียน (ประถม + มัธยม)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">9</div>
+            <div class="stat-label">ห้องทดลองภาพโต้ตอบ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="customCountStat">0</div>
+            <div class="stat-label">โจทย์ที่คุณสร้างเอง</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="heroScoreStat">0%</div>
+            <div class="stat-label">คะแนนรวมของคุณ</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>เลือกบทเรียนตามระดับชั้น</h2>
+          <div class="home-filter-group">
+            <button class="chip-btn active" data-home-level="all">ทั้งหมด (9)</button>
+            <button class="chip-btn" data-home-level="primary">ประถม (ป.1–ป.6)</button>
+            <button class="chip-btn" data-home-level="junior">ม.ต้น (ม.1–ม.3)</button>
+            <button class="chip-btn" data-home-level="senior">ม.ปลาย (ม.4–ม.6)</button>
+          </div>
+        </div>
+
+        <div class="topic-cards-grid" id="homeTopicGrid"></div>
+      </section>
+
+      <!-- Lesson Detail View -->
+      <section id="lessonView" class="view">
+        <div class="lesson-topbar">
+          <button class="back-btn" id="backToHomeBtn">← กลับหน้าหลัก</button>
+          <div class="lesson-badges">
+            <span class="grade-badge" id="lessonGradeBadge"></span>
+            <span class="score-badge" id="lessonScoreBadge">ยังไม่ทำแบบทดสอบ</span>
+          </div>
+        </div>
+
+        <div class="lesson-header">
+          <div class="lesson-icon-lg" id="lessonIcon"></div>
+          <div>
+            <h1 id="lessonTitle"></h1>
+            <p id="lessonSubtitle"></p>
+          </div>
+        </div>
+
+        <!-- Lesson Sub-tabs -->
+        <div class="lesson-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="concept">📖 สรุปเนื้อหา & ตัวอย่าง</button>
+          <button class="tab-btn" data-tab="lab">🧪 ห้องทดลองโต้ตอบ</button>
+          <button class="tab-btn" data-tab="solver">🧮 แสดงวิธีทำทีละขั้น</button>
+          <button class="tab-btn" data-tab="quiz">✅ แบบฝึกหัดวัดผล</button>
+        </div>
+
+        <!-- Tab 1: Concept -->
+        <div class="tab-panel active" id="tab-concept">
+          <div id="conceptContainer"></div>
+        </div>
+
+        <!-- Tab 2: Interactive Lab -->
+        <div class="tab-panel" id="tab-lab">
+          <div class="lab-layout">
+            <div class="lab-canvas-card">
+              <div class="lab-canvas-header">
+                <h3 id="labCanvasTitle">กระดานทดลอง</h3>
+                <div class="lab-canvas-actions" id="labCanvasActions"></div>
+              </div>
+              <div class="canvas-wrapper">
+                <canvas id="mathCanvas" width="720" height="460"></canvas>
+              </div>
+              <div class="lab-readout" id="labReadout"></div>
+            </div>
+            <div class="lab-controls-card">
+              <h3>ปรับค่าตัวแปรและพารามิเตอร์</h3>
+              <div id="labControlsContainer"></div>
+              <div class="lab-insight-box" id="labInsightBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Step-by-Step Solver -->
+        <div class="tab-panel" id="tab-solver">
+          <div class="solver-grid">
+            <div class="solver-input-card">
+              <h3 id="solverTitle">เครื่องคำนวณแสดงวิธีทำ</h3>
+              <p class="solver-desc" id="solverDesc"></p>
+              <div id="solverInputs"></div>
+              <button class="btn-primary full-width" id="runSolverBtn">คำนวณและแสดงวิธีทำ</button>
+            </div>
+            <div class="solver-output-card">
+              <div class="solver-output-header">
+                <h3>ลำดับขั้นตอนการแก้ปัญหา</h3>
+                <button class="mini-btn" id="openInStudioBtn" title="เปิดในหน้าแสดงวิธีทำแบบเต็ม">🔍 เปิดหน้าแสดงวิธีทำ</button>
+              </div>
+              <div id="solverStepsOutput" class="solver-steps"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Quiz -->
+        <div class="tab-panel" id="tab-quiz">
+          <div id="quizContainer"></div>
+        </div>
+      </section>
+
+      <!-- Dedicated Solution Studio & Custom Problems View -->
+      <section id="studioView" class="view">
+        <div class="lesson-topbar">
+          <button class="back-btn" id="studioBackHomeBtn">← กลับหน้าหลัก</button>
+          <div class="lesson-badges">
+            <span class="grade-badge primary">คลังโจทย์ส่วนตัว & หน้าแสดงวิธีทำ</span>
+          </div>
+        </div>
+
+        <div class="lesson-header">
+          <div class="lesson-icon-lg">🧮</div>
+          <div>
+            <h1>หน้าแสดงวิธีทำ & เพิ่มโจทย์เอง</h1>
+            <p>คำนวณแสดงวิธีทำทีละขั้นสำหรับทุกระดับชั้น ป.1–ม.6 สร้างโจทย์พร้อมเฉลยเก็บไว้สอนหรือฝึกทำ และเปิดแสดงวิธีทำทีละขั้นหน้าชั้นเรียนได้ทันที</p>
+          </div>
+        </div>
+
+        <div class="lesson-tabs" role="tablist">
+          <button class="tab-btn active" data-studio-tab="solution-board">🔍 หน้าแสดงวิธีทำทีละขั้น</button>
+          <button class="tab-btn" data-studio-tab="create-problem">➕ เพิ่มโจทย์เอง</button>
+          <button class="tab-btn" data-studio-tab="my-problems">📚 คลังโจทย์ที่สร้างเอง (<span id="myProblemsTabCount">0</span>)</button>
+        </div>
+
+        <!-- Studio Tab 1: Dedicated Step-by-Step Solution Board -->
+        <div class="studio-panel active" id="studio-solution-board">
+          <div class="studio-board-grid">
+            <div class="card">
+              <h3>⚙️ เลือกประเภทโจทย์หรือกรอกสมการ</h3>
+              <div class="field-group" style="margin-bottom:12px;">
+                <label for="studioSolverSelect">เลือกหัวข้อที่ต้องการแสดงวิธีทำ</label>
+                <select id="studioSolverSelect"></select>
+              </div>
+              <p class="solver-desc" id="studioSolverDesc"></p>
+              <div id="studioSolverInputs"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <button class="btn-primary" id="studioSolveBtn" style="flex:1;">คำนวณแสดงวิธีทำ</button>
+                <button class="back-btn" id="studioSaveSolvedBtn">💾 บันทึกเป็นโจทย์ของฉัน</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="solver-output-header" style="margin-bottom:10px;">
+                <h3 id="studioBoardTitle">📝 กระดานแสดงวิธีทำ</h3>
+                <div class="lab-canvas-actions">
+                  <button class="mini-btn" id="toggleStepRevealBtn">🎯 โหมดเปิดทีละขั้น</button>
+                  <button class="mini-btn" id="revealNextStepBtn" style="display:none;">ขั้นถัดไป →</button>
+                  <button class="mini-btn" id="revealAllStepsBtn" style="display:none;">แสดงทั้งหมด</button>
+                </div>
+              </div>
+              <div class="studio-question-banner" id="studioQuestionBanner">
+                เลือกหัวข้อและกรอกตัวเลขทางซ้าย แล้วกด "คำนวณแสดงวิธีทำ"
+              </div>
+              <div id="studioStepsOutput" class="solver-steps"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Tab 2: Create Custom Problem -->
+        <div class="studio-panel" id="studio-create-problem">
+          <div class="studio-board-grid">
+            <div class="card">
+              <h3>✏️ สร้างโจทย์คณิตศาสตร์ของคุณเอง</h3>
+              <form id="customProblemForm" class="custom-form">
+                <div class="input-row">
+                  <div class="field-group">
+                    <label for="cpLevel">ระดับชั้น</label>
+                    <select id="cpLevel">
+                      <option value="primary">ประถม (ป.1–ป.6)</option>
+                      <option value="junior">ม.ต้น (ม.1–ม.3)</option>
+                      <option value="senior">ม.ปลาย (ม.4–ม.6)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="cpTopic">ผูกกับบทเรียน (เพื่อให้ไปโผล่ในแบบฝึกหัดบทนั้นด้วย)</label>
+                    <select id="cpTopic"></select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="cpQuestion">โจทย์คำถาม *</label>
+                  <textarea id="cpQuestion" rows="3" placeholder="เช่น แม่ค้าขายเสื้อราคา 450 บาท ลดราคาให้ลูกค้า 20% ลูกค้าต้องจ่ายเงินกี่บาท?" required></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label>วิธีทำทีละขั้นตอน (เพิ่มกี่ขั้นก็ได้) *</label>
+                  <div id="cpStepsBuilder" class="steps-builder-list"></div>
+                  <button type="button" class="mini-btn" id="addCustomStepBtn" style="align-self:flex-start; margin-top:6px;">+ เพิ่มขั้นตอน</button>
+                </div>
+
+                <div class="field-group">
+                  <label>ตัวเลือกคำตอบ 4 ข้อ (สำหรับใช้ฝึกทำข้อสอบ)</label>
+                  <div class="options-builder-grid">
+                    <div class="opt-input-row">
+                      <input type="radio" name="cpCorrect" value="0" checked title="ข้อนี้ถูกต้อง">
+                      <input type="text" id="cpOpt0" placeholder="ตัวเลือก ก (ค่าเริ่มต้น = คำตอบถูก)">
+                    </div>
+                    <div class="opt-input-row">
+                      <input type="radio" name="cpCorrect" value="1" title="ข้อนี้ถูกต้อง">
+                      <input type="text" id="cpOpt1" placeholder="ตัวเลือก ข">
+                    </div>
+                    <div class="opt-input-row">
+                      <input type="radio" name="cpCorrect" value="2" title="ข้อนี้ถูกต้อง">
+                      <input type="text" id="cpOpt2" placeholder="ตัวเลือก ค">
+                    </div>
+                    <div class="opt-input-row">
+                      <input type="radio" name="cpCorrect" value="3" title="ข้อนี้ถูกต้อง">
+                      <input type="text" id="cpOpt3" placeholder="ตัวเลือก ง">
+                    </div>
+                  </div>
+                  <small style="color:var(--text-muted);">ติ๊กวงกลมหน้าตัวเลือกที่เป็นคำตอบที่ถูกต้อง (ถ้าไม่ใส่ตัวเลือก จะบันทึกเป็นโจทย์แสดงวิธีทำอย่างเดียว)</small>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+                  <button type="submit" class="btn-primary" style="flex:1;">💾 บันทึกโจทย์ลงคลัง</button>
+                  <button type="button" class="back-btn" id="fillSampleCustomBtn">✨ เติมตัวอย่างโจทย์</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>👁️ ตัวอย่างการแสดงผลโจทย์</h3>
+              <p class="solver-desc">เมื่อบันทึกแล้ว โจทย์จะถูกเก็บไว้ในเครื่องของคุณ (localStorage) สามารถเปิดในหน้าแสดงวิธีทำแบบทีละขั้น หรือนำไปลองทำในบทเรียนที่ผูกไว้ได้ทันที</p>
+              <div class="tip-callout">
+                <b>💡 เคล็ดลับสำหรับคุณครู:</b><br>
+                1. ใช้แถบ <b>"หน้าแสดงวิธีทำทีละขั้น"</b> คำนวณโจทย์ตัวอย่าง แล้วกด <b>"บันทึกเป็นโจทย์ของฉัน"</b> เพื่อเก็บไว้สอนได้เร็วขึ้น<br>
+                2. ในหน้าแสดงวิธีทำ สามารถเปิด <b>"โหมดเปิดทีละขั้น"</b> เพื่อเฉลยให้นักเรียนดูทีละบรรทัดบนกระดานหรือโปรเจกเตอร์
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Tab 3: My Custom Problems Library -->
+        <div class="studio-panel" id="studio-my-problems">
+          <div class="section-heading" style="margin-bottom:14px;">
+            <div class="home-filter-group">
+              <button class="chip-btn active" data-custom-filter="all">ทั้งหมด</button>
+              <button class="chip-btn" data-custom-filter="primary">ประถม</button>
+              <button class="chip-btn" data-custom-filter="junior">ม.ต้น</button>
+              <button class="chip-btn" data-custom-filter="senior">ม.ปลาย</button>
+            </div>
+            <button class="btn-primary" id="goCreateProblemBtn">+ สร้างโจทย์ใหม่</button>
+          </div>
+          <div id="customProblemsList" class="custom-problems-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Formula Reference Modal -->
+  <div class="modal-overlay" id="formulaModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="formulaModalTitle">
+      <div class="modal-header">
+        <h2 id="formulaModalTitle">📐 คลังสูตรคณิตศาสตร์ (ป.1–ม.6)</h2>
+        <button class="icon-btn" id="closeFormulaModalBtn" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-body" id="formulaModalBody"></div>
+    </div>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="labs.js"></script>
+  <script defer src="solvers.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
